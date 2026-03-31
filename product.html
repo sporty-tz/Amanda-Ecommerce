@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amanda Store | Product</title>
+  <link rel="icon" type="image/x-icon" href="images/logo/favicon.ico">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="offer">
+    <p>Free Shipping This Week on Orders Over $60</p>
+  </div>
+  <div class="header-top-actions">
+    <select name="currency"><option value="usd">USD $</option><option value="eur">EUR &euro;</option></select>
+    <select name="language"><option value="en-US">English</option><option value="es-ES">Espa&ntilde;ol</option><option value="fr">Fran&ccedil;ais</option></select>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-lft"><a href="index.html">Amanda.</a></div>
+    <div class="navbar-mdl">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="products.html?cat=clothes">Deals</a>
+      <a href="#">Support</a>
+    </div>
+    <div class="navbar-rgt">
+      <input type="search" placeholder="Search for products...">
+      <a href="cart.html" class="nav-cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <div class="nav-auth"></div>
+    </div>
+  </nav>
+
+  <!-- Product Detail -->
+  <div class="product-detail" id="product-detail">
+    <p style="padding:60px;text-align:center;color:var(--gray)">Loading product...</p>
+  </div>
+
+  <!-- Related Products -->
+  <h2 class="section-title">You May Also Like</h2>
+  <div class="products-grid" id="related-products"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = parseInt(params.get("id"));
+      const product = products.find(p => p.id === id);
+      const container = document.getElementById("product-detail");
+
+      if (!product) {
+        container.innerHTML = '<p style="padding:60px;text-align:center;color:var(--gray);grid-column:1/-1">Product not found. <a href="products.html" style="color:var(--primary)">Browse all products</a></p>';
+        return;
+      }
+
+      document.title = `Amanda Store | ${product.name}`;
+      const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+
+      container.innerHTML = `
+        <div class="product-gallery">
+          <img class="main-img" id="main-img" src="${product.images[0]}" alt="${product.name}">
+          <div class="thumbs">
+            ${product.images.map((img, i) => `<img src="${img}" alt="Thumbnail ${i+1}" class="${i === 0 ? 'active' : ''}" onclick="switchImg(this, '${img}')">`).join("")}
+          </div>
+        </div>
+        <div class="product-info">
+          <h1>${product.name}</h1>
+          <div class="rating-row">
+            ${renderStars(product.rating)}
+            <span>${product.rating} / 5</span>
+            <span>&bull; ${product.reviews} reviews</span>
+          </div>
+          <div class="price-row">
+            <span class="current">$${product.price.toFixed(2)}</span>
+            ${product.oldPrice ? `<del>$${product.oldPrice.toFixed(2)}</del>` : ""}
+            ${discount > 0 ? `<span class="discount-tag">-${discount}%</span>` : ""}
+          </div>
+          <p class="desc">${product.description}</p>
+          <div class="qty-selector">
+            <button onclick="changeQty(-1)">−</button>
+            <input type="number" id="qty-input" value="1" min="1" max="20">
+            <button onclick="changeQty(1)">+</button>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary btn-lg" onclick="addToCart(${product.id}, parseInt(document.getElementById('qty-input').value))">Add to Cart</button>
+            <a href="cart.html" class="btn btn-outline btn-lg">View Cart</a>
+          </div>
+        </div>`;
+
+      // Related products (same category, excluding current)
+      const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+      document.getElementById("related-products").innerHTML = related.map(renderProductCard).join("");
+    });
+
+    function switchImg(thumb, src) {
+      document.getElementById("main-img").src = src;
+      document.querySelectorAll(".thumbs img").forEach(t => t.classList.remove("active"));
+      thumb.classList.add("active");
+    }
+
+    function changeQty(delta) {
+      const input = document.getElementById("qty-input");
+      let val = parseInt(input.value) + delta;
+      if (val < 1) val = 1;
+      if (val > 20) val = 20;
+      input.value = val;
+    }
+  </script>
+</body>
+</html>

@@ -1,23 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset='utf-8'>
-  <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-  <title>Amanda Store | 🛍️</title>
-  <link rel="website icon" type="png" href="images/logo/favicon.ico">
-  <meta name='viewport' content='width=device-width, initial-scale=1'>
-  <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
-  <script src='main.js'></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amanda Store | Home</title>
+  <link rel="icon" type="image/x-icon" href="images/logo/favicon.ico">
+  <link rel="stylesheet" href="main.css">
 </head>
 <body>
 
+  <!-- Top Bar -->
   <div class="offer">
-    <p>Free Shipping This Week Orders Over - 60$</p>
+    <p>Free Shipping This Week on Orders Over $60</p>
   </div>
-
   <div class="header-top-actions">
     <select name="currency">
-      <option value="usd">USD &dollar;</option>
+      <option value="usd">USD $</option>
       <option value="eur">EUR &euro;</option>
     </select>
     <select name="language">
@@ -27,155 +25,122 @@
     </select>
   </div>
 
-  <hr>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-lft"><a href="index.html">Amanda.</a></div>
+    <div class="navbar-mdl">
+      <a href="index.html" class="active">Home</a>
+      <a href="products.html">Products</a>
+      <a href="products.html?cat=clothes">Deals</a>
+      <a href="#">Support</a>
+    </div>
+    <div class="navbar-rgt">
+      <input type="search" placeholder="Search for products...">
+      <a href="cart.html" class="nav-cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count">0</span>
+      </a>
+      <div class="nav-auth"></div>
+    </div>
+  </nav>
 
-  <div class="navbar">
-      <div class="navbar-lft">
-        Amanda.
-      </div>
-      <div class="navbar-mdl">
-          <a href="#"><span>Home</span></a>
-          <a href="#"><span>Products</span></a>
-          <a href="#"><span>Discounts</span></a>
-          <a href="#"><span>Deals</span></a>
-          <a href="#"><span>Support</span></a>
-      </div>
-      <div class="navbar-rgt">
-        <input type="search" placeholder="search for products">
-      </div>
-  </div>
-
-  <hr>
-
+  <!-- Hero Banner -->
   <div class="hero">
     <div class="hero-photo">
-       <img src="images/banner-1.jpg">
+      <img src="images/banner-1.jpg" alt="Fashion Sale Banner">
     </div>
     <div class="hero-text">
-       <p>
-        Trending item <br>
-       <strong>Women's</strong>  <br>
-        <strong>latest</strong><br>
-       <strong>fashion sale</strong><br>
-        starting at $ 20.00
-       </p>
-       <button class="Shop-btn">Shop Now</button>
+      <p>Trending item</p>
+      <h1>Women's Latest<br>Fashion Sale</h1>
+      <p class="price-tag">Starting at $20.00</p>
+      <a href="products.html" class="btn btn-primary btn-lg">Shop Now</a>
     </div>
   </div>
 
+  <!-- Categories -->
   <div class="categories">
-     <div class="cat-1">
-      <img src="images/icons/cosmetics.svg">
-      <p>Cosmetics</p> 
-    </div>
-     <div class="cat-2">
-      <img src="images/icons/watch.svg">
-      <p>Accessories</p>
-      </div>
-     <div class="cat-3">
-      <img src="images/icons/jewelry.svg">
+    <a href="products.html?cat=cosmetics" class="cat-item">
+      <img src="images/icons/cosmetics.svg" alt="Cosmetics">
+      <p>Cosmetics</p>
+    </a>
+    <a href="products.html?cat=watches" class="cat-item">
+      <img src="images/icons/watch.svg" alt="Watches">
+      <p>Watches</p>
+    </a>
+    <a href="products.html?cat=jewelry" class="cat-item">
+      <img src="images/icons/jewelry.svg" alt="Jewelry">
       <p>Jewelry</p>
-    </div>
-     <div class="cat-4">
-      <img src="images/icons/shoes.svg">
-      <p>shoes</p>
-     </div>
+    </a>
+    <a href="products.html?cat=shoes" class="cat-item">
+      <img src="images/icons/shoes.svg" alt="Shoes">
+      <p>Shoes</p>
+    </a>
+    <a href="products.html?cat=jackets" class="cat-item">
+      <img src="images/icons/jacket.svg" alt="Jackets">
+      <p>Jackets</p>
+    </a>
+    <a href="products.html?cat=clothes" class="cat-item">
+      <img src="images/icons/dress.svg" alt="Clothes">
+      <p>Clothes</p>
+    </a>
   </div>
 
-  <div class="products">
-    <div class="products-1">
-      <img src="images/products/jacket-1.jpg"> 
-        <h3>Jacket</h3> <br>
-       <p> Men's Winter <br> Leather Jacket<br><br>
-        <strong>$ 35.99</strong>
-    </p>
-    </div>
-    <div class="products-2">
-      <img src="images/products/watch-1.jpg">
-       <h3>Watch</h3> <br>
-       <p> Smart Watch <br> Vital Plus <br><br>
-        <strong>$ 100</strong>
-    </p>
-    </div>
-    <div class="products-3">
-      <img src="images/products/shampoo.jpg">
-       <h3>Shampoo</h3> <br>
-       <p> Hair Cleaner  <br> Unisex Washer<br><br>
-        <strong>$ 150</strong>
-    </p>
-    </div>
-    <div class="products-4">
-      <img src="images/products/shoe-1_1.jpg">
-       <h3>Formal</h3> <br>
-       <p> Men's Leather <br> Formal Wear Shoes<br><br>
-        <strong>$ 50</strong>
-    </p>
-    </div>
-  </div>
+  <!-- Featured Products -->
+  <h2 class="section-title">Featured Products</h2>
+  <div class="products-grid" id="featured-products"></div>
 
-  <div class="products">
-    <div class="products-1">
-      <img src="images/products/shorts-1.jpg"> 
-        <h3>Shorts</h3> <br>
-       <p> Better Basic <br> French Swweat Wear<br><br>
-        <strong>$ 69.99</strong>
-    </p>
-    </div>
-    <div class="products-2">
-      <img src="images/products/perfume.jpg">
-       <h3>Perfume</h3> <br>
-       <p> Titan 100ml <br> Women's Wear Perfume <br><br>
-        <strong>$ 200</strong>
-    </p>
-    </div>
-    <div class="products-3">
-      <img src="images/products/belt.jpg">
-       <h3>Belt</h3> <br>
-       <p> Cowboy Swagger <br> Bacoz Belt<br><br>
-        <strong>$ 350</strong>
-    </p>
-    </div>
-    <div class="products-4">
-      <img src="images/products/jewellery-1.jpg">
-       <h3>Jewellery</h3> <br>
-       <p> Women's Vintage <br> Jewellery Wear <br><br>
-        <strong>$ 5000</strong>
-    </p>
+  <!-- Blog Posts -->
+  <h2 class="section-title">Latest Blog Posts</h2>
+  <div class="blog-section">
+    <div class="blog-grid">
+      <div class="blog-card">
+        <img src="images/blog-1.jpg" alt="Fashion Blog">
+        <div class="blog-card-body">
+          <h4>Fashion</h4>
+          <p>Clothes Retail KPIs 2024 Guide for Fashion Executives.</p>
+          <em>By Admin / Feb 06, 2024</em>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="images/blog-2.jpg" alt="Clothes Blog">
+        <div class="blog-card-body">
+          <h4>Clothes</h4>
+          <p>Top 10 Trending Outfits for This Season's Wardrobe.</p>
+          <em>By Admin / Apr 07, 2024</em>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="images/blog-3.jpg" alt="Shoes Blog">
+        <div class="blog-card-body">
+          <h4>Shoes</h4>
+          <p>Best Footwear Picks for Comfort and Style in 2024.</p>
+          <em>By Admin / Jun 09, 2024</em>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="images/blog-4.jpg" alt="Electronics Blog">
+        <div class="blog-card-body">
+          <h4>Accessories</h4>
+          <p>Must-Have Accessories That Complete Every Look.</p>
+          <em>By Admin / Aug 10, 2024</em>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- Footer -->
+  <footer class="site-footer" id="site-footer"></footer>
 
-  <div class="blog-post">
-    <div class="post-1">
-      <img src="images/blog-1.jpg">
-      <h4>Fashion</h4>
-      <p>Clothes Retail KPIs 2021 Guide<br>
-         for Clothes Executives.</p>
-      <em>By Mr Admin / Feb 06, 2022</em>
-    </div>
-    <div class="post-2">
-      <img src="images/blog-2.jpg">
-      <h4>Clothes</h4>
-      <p>Clothes Retail KPIs 2021 Guide<br>
-         for Clothes Executives.</p>
-      <em>By Mr Admin / Apr 07, 2022</em>
-    </div>
-    <div class="post-3">
-      <img src="images/blog-3.jpg">
-      <h4>Shoes</h4>
-      <p>Clothes Retail KPIs 2021 Guide<br>
-         for Clothes Executives.</p>
-      <em>By Mr Admin / Jun 09, 2022</em>
-    </div>
-    <div class="post-4">
-      <img src="images/blog-4.jpg">
-      <h4>Electronics</h4>
-      <p>Clothes Retail KPIs 2021 Guide<br>
-         for Clothes Executives.</p>
-      <em>By Mr Admin / Aug 10, 2022</em>
-    </div>
-  </div>
-
-  
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("featured-products");
+      if (grid) {
+        // Show first 8 featured products
+        const featured = products.slice(0, 8);
+        grid.innerHTML = featured.map(renderProductCard).join("");
+      }
+    });
+  </script>
 </body>
 </html>
